@@ -1,0 +1,25 @@
+# Maven / Java
+backend/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# IDEs & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+*.local
+
+# Tooling / Build caches
+*.tsbuildinfo
+.github/modernize/

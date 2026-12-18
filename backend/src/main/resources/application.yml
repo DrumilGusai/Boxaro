@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: boxaro
+  mvc:
+    problemdetails:
+      enabled: true
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:boxaro}
+    username: ${DB_USER:boxaro}
+    password: ${DB_PASSWORD:boxaro}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+  flyway:
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+
+boxaro:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-minutes: 15
+    refresh-token-days: 7
+  lock:
+    stock-lock-timeout-seconds: 5
+  alerts:
+    sweep-cron: "0 */15 * * * *"
+
+server:
+  port: ${SERVER_PORT:8080}

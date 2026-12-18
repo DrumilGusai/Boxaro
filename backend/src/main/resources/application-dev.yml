@@ -1,0 +1,8 @@
+boxaro:
+  jwt:
+    secret: ${JWT_SECRET:boxaro-local-dev-jwt-secret-key-change-before-production-256bit}
+
+logging:
+  level:
+    com.boxaro: DEBUG
+    org.hibernate.SQL: DEBUG

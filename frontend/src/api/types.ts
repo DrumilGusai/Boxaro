@@ -1,0 +1,384 @@
+export type Role =
+  | "OWNER"
+  | "ADMIN"
+  | "WAREHOUSE_MANAGER"
+  | "WAREHOUSE_STAFF"
+  | "PURCHASE_OFFICER"
+  | "SALES_OFFICER"
+  | "ACCOUNTANT"
+  | "VIEWER"
+  | "PLATFORM_ADMIN";
+
+export interface UserInfo {
+  id: string;
+  tenantId: string | null;
+  email: string;
+  fullName: string;
+  role: Role;
+}
+
+export interface AuthResponse {
+  accessToken: string;
+  refreshToken: string;
+  expiresInSeconds: number;
+  user: UserInfo;
+}
+
+export interface Page<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+}
+
+export interface ProblemDetail {
+  title?: string;
+  status?: number;
+  detail?: string;
+  errors?: Record<string, string>;
+}
+
+export interface CategoryDto {
+  id: string;
+  name: string;
+  parentId: string | null;
+  parentName: string | null;
+  createdAt: string;
+}
+
+export interface CategoryRequest {
+  name: string;
+  parentId: string | null;
+}
+
+export interface TaxRateDto {
+  id: string;
+  name: string;
+  ratePercent: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface TaxRateRequest {
+  name: string;
+  ratePercent: number;
+  isActive?: boolean;
+}
+
+export interface ProductSummaryDto {
+  id: string;
+  sku: string;
+  barcode: string | null;
+  name: string;
+  categoryName: string | null;
+  unit: string;
+  purchasePrice: number;
+  sellingPrice: number;
+  isActive: boolean;
+}
+
+export interface ProductDto {
+  id: string;
+  sku: string;
+  barcode: string | null;
+  name: string;
+  description: string | null;
+  categoryId: string | null;
+  categoryName: string | null;
+  unit: string;
+  taxRateId: string | null;
+  taxRateName: string | null;
+  taxRatePercent: number | null;
+  purchasePrice: number;
+  sellingPrice: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProductRequest {
+  sku: string;
+  barcode?: string | null;
+  name: string;
+  description?: string | null;
+  categoryId?: string | null;
+  unit: string;
+  taxRateId?: string | null;
+  purchasePrice: number;
+  sellingPrice: number;
+  isActive?: boolean;
+}
+
+export interface SupplierDto {
+  id: string;
+  code: string;
+  name: string;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  paymentTermsDays: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface SupplierRequest {
+  code: string;
+  name: string;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  paymentTermsDays?: number;
+  isActive?: boolean;
+}
+
+export interface CustomerDto {
+  id: string;
+  code: string;
+  name: string;
+  contactName: string | null;
+  email: string | null;
+  phone: string | null;
+  billingAddress: string | null;
+  shippingAddress: string | null;
+  paymentTermsDays: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface CustomerRequest {
+  code: string;
+  name: string;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  billingAddress?: string | null;
+  shippingAddress?: string | null;
+  paymentTermsDays?: number;
+  isActive?: boolean;
+}
+
+export interface WarehouseDto {
+  id: string;
+  code: string;
+  name: string;
+  address: string | null;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface WarehouseRequest {
+  code: string;
+  name: string;
+  address?: string | null;
+  isActive?: boolean;
+}
+
+export type MovementType =
+  | "PURCHASE_RECEIPT"
+  | "SALE_SHIPMENT"
+  | "TRANSFER_OUT"
+  | "TRANSFER_IN"
+  | "SALES_RETURN"
+  | "PURCHASE_RETURN"
+  | "ADJUSTMENT_IN"
+  | "ADJUSTMENT_OUT";
+
+export interface StockLevelDto {
+  id: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  productUnit: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  quantityOnHand: number;
+  avgCost: number;
+  lowStockThreshold: number;
+  reorderQuantity: number;
+  lowStock: boolean;
+  updatedAt: string;
+}
+
+export interface UpdateThresholdsRequest {
+  lowStockThreshold: number;
+  reorderQuantity: number;
+}
+
+export interface UpsertThresholdsRequest extends UpdateThresholdsRequest {
+  productId: string;
+  warehouseId: string;
+}
+
+export interface StockMovementDto {
+  id: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  movementType: MovementType;
+  quantityDelta: number;
+  unitCost: number;
+  balanceAfter: number;
+  avgCostAfter: number;
+  referenceType: string;
+  referenceId: string;
+  createdAt: string;
+}
+
+export interface StockMovementPageDto {
+  items: StockMovementDto[];
+  nextCursorCreatedAt: string | null;
+  nextCursorId: string | null;
+  hasMore: boolean;
+}
+
+export type PurchaseOrderStatus =
+  | "DRAFT"
+  | "PENDING_APPROVAL"
+  | "APPROVED"
+  | "REJECTED"
+  | "RECEIVED"
+  | "CANCELLED";
+
+export type SalesOrderStatus =
+  | "DRAFT"
+  | "PENDING_APPROVAL"
+  | "APPROVED"
+  | "REJECTED"
+  | "SHIPPED"
+  | "CANCELLED";
+
+export interface OrderItemRequest {
+  productId: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+export interface PurchaseOrderRequest {
+  supplierId: string;
+  warehouseId: string;
+  orderDate?: string | null;
+  expectedDate?: string | null;
+  note?: string | null;
+  items: OrderItemRequest[];
+}
+
+export interface PurchaseOrderSummaryDto {
+  id: string;
+  poNo: string;
+  supplierId: string;
+  supplierName: string;
+  warehouseId: string;
+  warehouseName: string;
+  status: PurchaseOrderStatus;
+  orderDate: string;
+  expectedDate: string | null;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface PurchaseOrderItemDto {
+  id: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  productUnit: string;
+  quantity: number;
+  unitPrice: number;
+  taxRatePercent: number;
+  lineSubtotal: number;
+  lineTax: number;
+  lineTotal: number;
+}
+
+export interface PurchaseOrderDto {
+  id: string;
+  poNo: string;
+  supplierId: string;
+  supplierCode: string;
+  supplierName: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  status: PurchaseOrderStatus;
+  orderDate: string;
+  expectedDate: string | null;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  note: string | null;
+  rejectionReason: string | null;
+  createdBy: string;
+  createdAt: string;
+  items: PurchaseOrderItemDto[];
+}
+
+export interface SalesOrderRequest {
+  customerId: string;
+  warehouseId: string;
+  orderDate?: string | null;
+  note?: string | null;
+  items: OrderItemRequest[];
+}
+
+export interface SalesOrderSummaryDto {
+  id: string;
+  soNo: string;
+  customerId: string;
+  customerName: string;
+  warehouseId: string;
+  warehouseName: string;
+  status: SalesOrderStatus;
+  orderDate: string;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface SalesOrderItemDto {
+  id: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  productUnit: string;
+  quantity: number;
+  unitPrice: number;
+  taxRatePercent: number;
+  unitCostAtSale: number | null;
+  lineSubtotal: number;
+  lineTax: number;
+  lineTotal: number;
+}
+
+export interface SalesOrderDto {
+  id: string;
+  soNo: string;
+  customerId: string;
+  customerCode: string;
+  customerName: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  status: SalesOrderStatus;
+  orderDate: string;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  note: string | null;
+  rejectionReason: string | null;
+  createdBy: string;
+  createdAt: string;
+  items: SalesOrderItemDto[];
+  stockWarnings: string[];
+}

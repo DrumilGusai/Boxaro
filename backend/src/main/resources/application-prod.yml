@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.boxaro: INFO
+    org.hibernate.SQL: WARN
