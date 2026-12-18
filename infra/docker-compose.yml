@@ -1,3 +1,5 @@
+name: boxaro
+
 services:
   postgres:
     image: postgres:16
@@ -28,6 +30,32 @@ services:
     ports:
       - "1080:1080"
       - "1025:1025"
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../infra/backend.Dockerfile
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+      SMTP_HOST: mailcatcher
+      JWT_SECRET: ${JWT_SECRET:-boxaro-local-dev-jwt-secret-key-change-before-production-256bit}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/frontend.Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
 
 volumes:
   pgdata:

@@ -1,6 +1,12 @@
 export function OrderStatusBadge({ status }: { status: string }) {
   const cls =
-    status === "APPROVED" || status === "RECEIVED" || status === "SHIPPED"
+    status === "APPROVED" ||
+    status === "RECEIVED" ||
+    status === "SHIPPED" ||
+    status === "COMPLETED" ||
+    status === "POSTED" ||
+    status === "RESTOCKED" ||
+    status === "DISPATCHED"
       ? "badge-success"
       : status === "PENDING_APPROVAL"
       ? "badge-warn"

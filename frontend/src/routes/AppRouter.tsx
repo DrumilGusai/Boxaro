@@ -11,8 +11,11 @@ import { ApprovalInboxPage } from "../features/orders/ApprovalInboxPage";
 import { PurchaseOrdersPage } from "../features/orders/PurchaseOrdersPage";
 import { SalesOrdersPage } from "../features/orders/SalesOrdersPage";
 import { ProductsPage } from "../features/products/ProductsPage";
+import { ReturnsPage } from "../features/returns/ReturnsPage";
+import { StockAdjustmentsPage } from "../features/stock/StockAdjustmentsPage";
 import { StockLedgerPage } from "../features/stock/StockLedgerPage";
 import { StockLevelsPage } from "../features/stock/StockLevelsPage";
+import { StockTransfersPage } from "../features/stock/StockTransfersPage";
 import { SuppliersPage } from "../features/suppliers/SuppliersPage";
 import { TaxRatesPage } from "../features/tax-rates/TaxRatesPage";
 import { WarehousesPage } from "../features/warehouses/WarehousesPage";
@@ -139,6 +142,30 @@ export function AppRouter() {
           element={
             <RequireRole roles={["OWNER", "ADMIN"]}>
               <ApprovalInboxPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="stock/transfers"
+          element={
+            <RequireRole roles={ALL_TENANT_ROLES}>
+              <StockTransfersPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="stock/adjustments"
+          element={
+            <RequireRole roles={["OWNER", "ADMIN", "WAREHOUSE_MANAGER", "ACCOUNTANT", "VIEWER"]}>
+              <StockAdjustmentsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="returns"
+          element={
+            <RequireRole roles={ALL_TENANT_ROLES}>
+              <ReturnsPage />
             </RequireRole>
           }
         />

@@ -382,3 +382,91 @@ export interface SalesOrderDto {
   items: SalesOrderItemDto[];
   stockWarnings: string[];
 }
+
+export type StockTransferStatus = "DRAFT" | "COMPLETED" | "CANCELLED";
+export type AdjustmentReason = "DAMAGE" | "LOSS" | "COUNT_CORRECTION" | "OTHER";
+export type StockAdjustmentStatus = "DRAFT" | "APPROVED" | "POSTED" | "REJECTED";
+export type SalesReturnStatus = "DRAFT" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "RESTOCKED" | "CANCELLED";
+export type PurchaseReturnStatus = "DRAFT" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "DISPATCHED" | "CANCELLED";
+
+export interface StockTransferSummaryDto {
+  id: string;
+  transferNo: string;
+  fromWarehouseId: string;
+  fromWarehouseName: string;
+  toWarehouseId: string;
+  toWarehouseName: string;
+  status: StockTransferStatus;
+  completedAt: string | null;
+  createdAt: string;
+}
+
+export interface StockTransferRequest {
+  fromWarehouseId: string;
+  toWarehouseId: string;
+  note?: string | null;
+  items: { productId: string; quantity: number }[];
+}
+
+export interface StockAdjustmentSummaryDto {
+  id: string;
+  adjustmentNo: string;
+  warehouseId: string;
+  warehouseName: string;
+  reason: AdjustmentReason;
+  status: StockAdjustmentStatus;
+  createdBy: string;
+  postedAt: string | null;
+  createdAt: string;
+}
+
+export interface StockAdjustmentRequest {
+  warehouseId: string;
+  reason: AdjustmentReason;
+  note?: string | null;
+  items: { productId: string; quantityDelta: number }[];
+}
+
+export interface SalesReturnSummaryDto {
+  id: string;
+  returnNo: string;
+  salesOrderId: string;
+  soNo: string;
+  customerId: string;
+  customerName: string;
+  restockWarehouseId: string;
+  restockWarehouseName: string;
+  status: SalesReturnStatus;
+  refundTotal: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface SalesReturnRequest {
+  salesOrderId: string;
+  restockWarehouseId: string;
+  reason?: string | null;
+  items: { salesOrderItemId: string; quantity: number }[];
+}
+
+export interface PurchaseReturnSummaryDto {
+  id: string;
+  returnNo: string;
+  purchaseOrderId: string;
+  poNo: string;
+  supplierId: string;
+  supplierName: string;
+  sourceWarehouseId: string;
+  sourceWarehouseName: string;
+  status: PurchaseReturnStatus;
+  creditTotal: number;
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface PurchaseReturnRequest {
+  purchaseOrderId: string;
+  sourceWarehouseId: string;
+  reason?: string | null;
+  items: { purchaseOrderItemId: string; quantity: number }[];
+}
