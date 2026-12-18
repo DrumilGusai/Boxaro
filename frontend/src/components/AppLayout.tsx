@@ -32,9 +32,11 @@ const NO_WH_STAFF_ROLES: Role[] = [
 ];
 
 const NAV_ITEMS: NavItem[] = [
+  { to: "/dashboard", label: "Dashboard", roles: ALL_TENANT_ROLES },
   { to: "/approvals", label: "Approval Inbox", roles: ["OWNER", "ADMIN"] },
   { to: "/alerts", label: "Low-Stock Alerts", roles: ["OWNER", "ADMIN", "WAREHOUSE_MANAGER", "PURCHASE_OFFICER", "VIEWER"] },
   { to: "/notifications", label: "Notifications", roles: ALL_TENANT_ROLES },
+  { to: "/reports", label: "Reports & Exports", roles: ALL_TENANT_ROLES },
   { to: "/purchase-orders", label: "Purchase Orders", roles: ALL_TENANT_ROLES },
   { to: "/sales-orders", label: "Sales Orders", roles: ALL_TENANT_ROLES },
   { to: "/returns", label: "Returns", roles: ALL_TENANT_ROLES },
@@ -51,6 +53,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/customers", label: "Customers", roles: NO_WH_STAFF_ROLES },
   { to: "/warehouses", label: "Warehouses", roles: ALL_TENANT_ROLES },
   { to: "/users", label: "Team & Users", roles: ["OWNER", "ADMIN"] },
+  { to: "/audit-logs", label: "Audit Log", roles: ["OWNER", "ADMIN", "ACCOUNTANT"] },
+  { to: "/settings", label: "Company Settings", roles: ["OWNER", "ADMIN"] },
 ];
 
 export function AppLayout() {

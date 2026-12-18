@@ -33,7 +33,7 @@ export function SignupPage() {
     setServerError(null);
     try {
       await signup({ ...values, currencyCode: values.currencyCode.toUpperCase() });
-      navigate("/products", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setServerError(extractErrorMessage(err));
     }

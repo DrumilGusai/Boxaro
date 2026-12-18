@@ -33,7 +33,7 @@ export function AcceptInvitePage() {
     setServerError(null);
     try {
       await acceptInvite(values);
-      navigate("/products", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setServerError(extractErrorMessage(err));
     }

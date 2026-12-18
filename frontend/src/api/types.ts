@@ -646,3 +646,146 @@ export interface AcceptInviteRequest {
   fullName: string;
   password: string;
 }
+
+export interface StockByWarehouseRow {
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  totalQuantity: number;
+  totalValue: number;
+}
+
+export interface LowStockRow {
+  productId: string;
+  sku: string;
+  productName: string;
+  unit: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  quantityOnHand: number;
+  lowStockThreshold: number;
+  reorderQuantity: number;
+  deficit: number;
+}
+
+export interface DashboardDto {
+  currencyCode: string;
+  totalStockValue: number;
+  totalSkusInStock: number;
+  openLowStockAlerts: number;
+  pendingApprovalsCount: number;
+  salesThisMonth: number;
+  purchasesThisMonth: number;
+  receivablesDue: number;
+  payablesDue: number;
+  overdueReceivablesCount: number;
+  overduePayablesCount: number;
+  stockByWarehouse: StockByWarehouseRow[];
+  topLowStockItems: LowStockRow[];
+}
+
+export interface StockValuationRow {
+  productId: string;
+  sku: string;
+  productName: string;
+  unit: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  quantityOnHand: number;
+  avgCost: number;
+  totalValue: number;
+}
+
+export interface SalesSummaryRow {
+  orderId: string;
+  soNo: string;
+  orderDate: string;
+  customerName: string;
+  warehouseName: string;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  cogsTotal: number;
+  grossMargin: number;
+}
+
+export interface PurchaseSummaryRow {
+  orderId: string;
+  poNo: string;
+  orderDate: string;
+  supplierName: string;
+  warehouseName: string;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+}
+
+export interface AgingRow {
+  invoiceId: string;
+  invoiceNo: string;
+  partyName: string;
+  issueDate: string;
+  dueDate: string;
+  grandTotal: number;
+  balanceDue: number;
+  daysOverdue: number;
+  bucket: string;
+}
+
+export interface ReturnsSummaryRow {
+  returnType: string;
+  returnId: string;
+  returnNo: string;
+  partnerName: string;
+  warehouseName: string;
+  status: string;
+  amount: number;
+  returnDate: string;
+}
+
+export interface AuditLogDto {
+  id: string;
+  userId: string | null;
+  userEmail: string | null;
+  userName: string | null;
+  action: string;
+  entityType: string;
+  entityId: string;
+  oldValue: string | null;
+  newValue: string | null;
+  ipAddress: string | null;
+  createdAt: string;
+}
+
+export interface AuditLogPageDto {
+  items: AuditLogDto[];
+  nextCursorCreatedAt: string | null;
+  nextCursorId: string | null;
+  hasMore: boolean;
+}
+
+export interface TenantSettingsDto {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+  currencyCode: string;
+  allowNegativeStock: boolean;
+  invoiceDueDays: number;
+  address: string | null;
+  taxRegistrationNo: string | null;
+  lowStockEmailEnabled: boolean;
+  createdAt: string;
+}
+
+export interface UpdateTenantSettingsRequest {
+  name: string;
+  currencyCode: string;
+  allowNegativeStock: boolean;
+  invoiceDueDays: number;
+  address?: string | null;
+  taxRegistrationNo?: string | null;
+  lowStockEmailEnabled: boolean;
+}
