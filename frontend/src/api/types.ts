@@ -470,3 +470,112 @@ export interface PurchaseReturnRequest {
   reason?: string | null;
   items: { purchaseOrderItemId: string; quantity: number }[];
 }
+
+export type InvoiceType = "SALES" | "PURCHASE_BILL";
+export type InvoiceStatus = "DRAFT" | "ISSUED" | "PARTIALLY_PAID" | "PAID" | "VOID";
+export type PaymentDirection = "RECEIVED" | "PAID";
+export type PaymentMethod = "CASH" | "BANK_TRANSFER" | "UPI" | "CARD";
+export type CreditNoteType = "CUSTOMER" | "SUPPLIER";
+export type CreditNoteStatus = "ISSUED" | "APPLIED" | "REFUNDED";
+
+export interface InvoiceSummaryDto {
+  id: string;
+  invoiceNo: string;
+  invoiceType: InvoiceType;
+  partyName: string;
+  supplierInvoiceNo: string | null;
+  status: InvoiceStatus;
+  issueDate: string;
+  dueDate: string;
+  overdue: boolean;
+  grandTotal: number;
+  amountPaid: number;
+  creditApplied: number;
+  balanceDue: number;
+}
+
+export interface InvoiceItemDto {
+  id: string;
+  productId: string | null;
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  taxRatePercent: number;
+  lineSubtotal: number;
+  lineTax: number;
+  lineTotal: number;
+}
+
+export interface PaymentDto {
+  id: string;
+  paymentNo: string;
+  direction: PaymentDirection;
+  method: PaymentMethod;
+  amount: number;
+  paidAt: string;
+  referenceNo: string | null;
+  note: string | null;
+}
+
+export interface InvoiceDto {
+  id: string;
+  invoiceNo: string;
+  invoiceType: InvoiceType;
+  salesOrderId: string | null;
+  soNo: string | null;
+  purchaseOrderId: string | null;
+  poNo: string | null;
+  customerId: string | null;
+  customerName: string | null;
+  supplierId: string | null;
+  supplierName: string | null;
+  supplierInvoiceNo: string | null;
+  status: InvoiceStatus;
+  issueDate: string;
+  dueDate: string;
+  overdue: boolean;
+  subtotal: number;
+  taxTotal: number;
+  grandTotal: number;
+  amountPaid: number;
+  creditApplied: number;
+  balanceDue: number;
+  createdAt: string;
+  items: InvoiceItemDto[];
+  payments: PaymentDto[];
+}
+
+export interface CreateInvoiceRequest {
+  invoiceType: InvoiceType;
+  salesOrderId?: string | null;
+  purchaseOrderId?: string | null;
+  supplierInvoiceNo?: string | null;
+  dueDate?: string | null;
+  issueImmediately?: boolean;
+}
+
+export interface PaymentRequest {
+  method: PaymentMethod;
+  amount: number;
+  referenceNo?: string | null;
+  note?: string | null;
+}
+
+export interface CreditNoteDto {
+  id: string;
+  creditNoteNo: string;
+  noteType: CreditNoteType;
+  salesReturnId: string | null;
+  purchaseReturnId: string | null;
+  invoiceId: string | null;
+  invoiceNo: string | null;
+  customerId: string | null;
+  customerName: string | null;
+  supplierId: string | null;
+  supplierName: string | null;
+  amount: number;
+  status: CreditNoteStatus;
+  refundMethod: PaymentMethod | null;
+  refundedAt: string | null;
+  createdAt: string;
+}

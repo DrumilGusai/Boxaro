@@ -4,6 +4,8 @@ import { LoginPage } from "../auth/LoginPage";
 import { RequireAuth, RequireRole } from "../auth/RequireRole";
 import { SignupPage } from "../auth/SignupPage";
 import { AppLayout } from "../components/AppLayout";
+import { CreditNotesPage } from "../features/billing/CreditNotesPage";
+import { InvoicesPage } from "../features/billing/InvoicesPage";
 import { CategoriesPage } from "../features/categories/CategoriesPage";
 import { ForbiddenPage } from "../features/common/ForbiddenPage";
 import { CustomersPage } from "../features/customers/CustomersPage";
@@ -166,6 +168,22 @@ export function AppRouter() {
           element={
             <RequireRole roles={ALL_TENANT_ROLES}>
               <ReturnsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="invoices"
+          element={
+            <RequireRole roles={NO_WH_STAFF_ROLES}>
+              <InvoicesPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="credit-notes"
+          element={
+            <RequireRole roles={ALL_TENANT_ROLES}>
+              <CreditNotesPage />
             </RequireRole>
           }
         />

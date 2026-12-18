@@ -34,6 +34,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/purchase-orders", label: "Purchase Orders", roles: ALL_TENANT_ROLES },
   { to: "/sales-orders", label: "Sales Orders", roles: ALL_TENANT_ROLES },
   { to: "/returns", label: "Returns", roles: ALL_TENANT_ROLES },
+  { to: "/invoices", label: "Invoices & Bills", roles: NO_WH_STAFF_ROLES },
+  { to: "/credit-notes", label: "Credit Notes", roles: ALL_TENANT_ROLES },
   { to: "/stock", label: "Stock Levels", roles: ALL_TENANT_ROLES },
   { to: "/stock/transfers", label: "Stock Transfers", roles: ALL_TENANT_ROLES },
   { to: "/stock/adjustments", label: "Stock Adjustments", roles: ["OWNER", "ADMIN", "WAREHOUSE_MANAGER", "ACCOUNTANT", "VIEWER"] },
