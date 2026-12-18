@@ -579,3 +579,70 @@ export interface CreditNoteDto {
   refundedAt: string | null;
   createdAt: string;
 }
+
+export type AlertStatus = "OPEN" | "RESOLVED";
+
+export interface LowStockAlertDto {
+  id: string;
+  productId: string;
+  productSku: string;
+  productName: string;
+  productUnit: string;
+  warehouseId: string;
+  warehouseCode: string;
+  warehouseName: string;
+  status: AlertStatus;
+  quantityAtTrigger: number;
+  thresholdAtTrigger: number;
+  suggestedReorderQty: number;
+  openedAt: string;
+  resolvedAt: string | null;
+}
+
+export interface NotificationDto {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  link: string | null;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface NotificationInboxDto {
+  unreadCount: number;
+  items: NotificationDto[];
+}
+
+export type UserStatus = "INVITED" | "ACTIVE" | "DISABLED";
+
+export interface UserSummaryDto {
+  id: string;
+  email: string;
+  fullName: string;
+  role: Role;
+  status: UserStatus;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface InviteUserRequest {
+  email: string;
+  fullName: string;
+  role: Role;
+}
+
+export interface InviteResponse {
+  inviteId: string;
+  userId: string;
+  email: string;
+  role: Role;
+  expiresAt: string;
+  inviteToken: string;
+}
+
+export interface AcceptInviteRequest {
+  token: string;
+  fullName: string;
+  password: string;
+}

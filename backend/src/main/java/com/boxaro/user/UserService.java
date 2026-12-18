@@ -3,6 +3,7 @@ package com.boxaro.user;
 import com.boxaro.auth.AuthDtos;
 import com.boxaro.auth.AuthTokenService;
 import com.boxaro.common.TenantContext;
+import com.boxaro.notification.EmailOutboxService;
 import com.boxaro.security.RateLimitService;
 import com.boxaro.security.TokenHashUtil;
 import com.boxaro.security.UserPrincipal;
@@ -34,6 +35,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final AuthTokenService authTokenService;
     private final RateLimitService rateLimitService;
+    private final EmailOutboxService emailOutboxService;
 
     @Value("${boxaro.rate-limit.invite-max:30}")
     private int inviteRateLimit;
@@ -79,7 +81,13 @@ public class UserService {
         invite.setInvitedBy(actor.getId());
         inviteRepo.save(invite);
 
-        // Email delivery will be wired through EmailOutbox in Phase 7; rawToken is returned in dev/API response for invite link creation.
+        emailOutboxService.enqueue(
+                tenantId,
+                normalizedEmail,
+                "You're invited to Boxaro",
+                "Hi %s,\n\nYou have been invited to join Boxaro as %s.\nOpen this link to activate your account:\n/accept-invite?token=%s\n\nInvite token: %s\nThis invite expires in 7 days."
+                        .formatted(invitedUser.getFullName(), req.role().name(), rawToken, rawToken));
+
         return new UserDtos.InviteResponse(
                 invite.getId(),
                 invitedUser.getId(),

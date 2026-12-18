@@ -1,14 +1,18 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import type { Role } from "../api/types";
+import { AcceptInvitePage } from "../auth/AcceptInvitePage";
 import { LoginPage } from "../auth/LoginPage";
 import { RequireAuth, RequireRole } from "../auth/RequireRole";
 import { SignupPage } from "../auth/SignupPage";
 import { AppLayout } from "../components/AppLayout";
+import { UsersPage } from "../features/admin/UsersPage";
+import { AlertsPage } from "../features/alerts/AlertsPage";
 import { CreditNotesPage } from "../features/billing/CreditNotesPage";
 import { InvoicesPage } from "../features/billing/InvoicesPage";
 import { CategoriesPage } from "../features/categories/CategoriesPage";
 import { ForbiddenPage } from "../features/common/ForbiddenPage";
 import { CustomersPage } from "../features/customers/CustomersPage";
+import { NotificationsPage } from "../features/notifications/NotificationsPage";
 import { ApprovalInboxPage } from "../features/orders/ApprovalInboxPage";
 import { PurchaseOrdersPage } from "../features/orders/PurchaseOrdersPage";
 import { SalesOrdersPage } from "../features/orders/SalesOrdersPage";
@@ -48,6 +52,7 @@ export function AppRouter() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
+      <Route path="/accept-invite" element={<AcceptInvitePage />} />
       <Route path="/403" element={<ForbiddenPage />} />
 
       <Route
@@ -184,6 +189,30 @@ export function AppRouter() {
           element={
             <RequireRole roles={ALL_TENANT_ROLES}>
               <CreditNotesPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="alerts"
+          element={
+            <RequireRole roles={["OWNER", "ADMIN", "WAREHOUSE_MANAGER", "PURCHASE_OFFICER", "VIEWER"]}>
+              <AlertsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="notifications"
+          element={
+            <RequireRole roles={ALL_TENANT_ROLES}>
+              <NotificationsPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="users"
+          element={
+            <RequireRole roles={["OWNER", "ADMIN"]}>
+              <UsersPage />
             </RequireRole>
           }
         />

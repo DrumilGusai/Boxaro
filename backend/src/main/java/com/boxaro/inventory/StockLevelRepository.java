@@ -27,8 +27,11 @@ public interface StockLevelRepository extends JpaRepository<StockLevel, UUID> {
 
     Optional<StockLevel> findByTenantIdAndProductIdAndWarehouseId(UUID tenantId, UUID productId, UUID warehouseId);
 
-    @Query("select s from StockLevel s where s.quantityOnHand <= s.lowStockThreshold")
+    @Query("select s from StockLevel s join fetch s.product join fetch s.warehouse where s.quantityOnHand <= s.lowStockThreshold")
     List<StockLevel> findAllBelowThreshold();
+
+    @Query("select s from StockLevel s join fetch s.product join fetch s.warehouse where s.tenantId = :tenantId and s.quantityOnHand <= s.lowStockThreshold")
+    List<StockLevel> findAllBelowThresholdByTenantId(@Param("tenantId") UUID tenantId);
 
     @EntityGraph(attributePaths = {"product", "warehouse"})
     @Query("""
