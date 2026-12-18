@@ -1,6 +1,7 @@
 package com.boxaro.config;
 
 import com.boxaro.catalog.CatalogDtos;
+import com.boxaro.reporting.ReportingDtos;
 import com.boxaro.tenant.TenantDtos;
 import com.boxaro.warehouse.WarehouseDtos;
 import com.fasterxml.jackson.databind.JavaType;
@@ -43,7 +44,7 @@ public class RedisConfig {
                 .withCacheConfiguration("taxRates", listCache(base, mapper, CatalogDtos.TaxRateDto.class))
                 .withCacheConfiguration("warehouses", listCache(base, mapper, WarehouseDtos.WarehouseDto.class))
                 .withCacheConfiguration("tenantSettings", itemCache(base, mapper, TenantDtos.TenantSettingsDto.class))
-                .withCacheConfiguration("dashboardAggregates", base.entryTtl(Duration.ofMinutes(2)))
+                .withCacheConfiguration("dashboardAggregates", itemCache(base, mapper, ReportingDtos.DashboardDto.class).entryTtl(Duration.ofMinutes(2)))
                 .build();
     }
 

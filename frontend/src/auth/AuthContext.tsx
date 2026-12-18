@@ -14,6 +14,11 @@ interface AuthContextValue {
     email: string;
     password: string;
   }) => Promise<void>;
+  acceptInvite: (payload: {
+    token: string;
+    fullName: string;
+    password: string;
+  }) => Promise<void>;
   logout: () => Promise<void>;
   hasRole: (...roles: Role[]) => boolean;
 }
@@ -72,6 +77,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [applyAuth]
   );
 
+  const acceptInvite = useCallback(
+    async (payload: { token: string; fullName: string; password: string }) => {
+      const { data } = await api.post<AuthResponse>("/users/invites/accept", payload);
+      applyAuth(data);
+    },
+    [applyAuth]
+  );
+
   const logout = useCallback(async () => {
     const refreshToken = tokenStore.getRefreshToken();
     try {
@@ -89,7 +102,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout, hasRole }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, acceptInvite, logout, hasRole }}>
       {children}
     </AuthContext.Provider>
   );

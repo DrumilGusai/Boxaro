@@ -27,7 +27,7 @@ export function LoginPage() {
     setServerError(null);
     try {
       await login(values.email, values.password);
-      navigate("/products", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setServerError(extractErrorMessage(err));
     }

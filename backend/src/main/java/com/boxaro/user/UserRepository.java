@@ -20,4 +20,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     Optional<User> findByIdAndTenantId(UUID id, UUID tenantId);
 
     List<User> findByTenantIdAndRoleIn(UUID tenantId, Collection<Role> roles);
+
+    List<User> findByTenantIdAndRoleInAndStatus(UUID tenantId, Collection<Role> roles, UserStatus status);
 }

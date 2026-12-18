@@ -9,6 +9,9 @@ import org.hibernate.Session;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+
+import java.sql.PreparedStatement;
 
 @Aspect
 @Order(Ordered.LOWEST_PRECEDENCE)
@@ -25,6 +28,15 @@ public class TenantHibernateFilterAspect {
             Session session = entityManager.unwrap(Session.class);
             if (session.getSessionFactory().getDefinedFilterNames().contains("tenantFilter")) {
                 session.enableFilter("tenantFilter").setParameter("tenantId", tenantId);
+            }
+            if (TransactionSynchronizationManager.isActualTransactionActive()) {
+                session.doWork(conn -> {
+                    try (PreparedStatement ps = conn.prepareStatement(
+                            "SELECT set_config('app.current_tenant', ?, true)")) {
+                        ps.setString(1, tenantId.toString());
+                        ps.execute();
+                    }
+                });
             }
         });
         return pjp.proceed();
