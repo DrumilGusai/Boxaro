@@ -40,6 +40,9 @@ public class UserService {
     @Value("${boxaro.rate-limit.invite-max:30}")
     private int inviteRateLimit;
 
+    @Value("${boxaro.frontend.base-url:http://localhost}")
+    private String frontendBaseUrl = "http://localhost";
+
     @Transactional(readOnly = true)
     public Page<UserDtos.UserSummaryDto> listTenantUsers(Pageable pageable) {
         return userRepo.findByTenantIdOrderByCreatedAtDesc(TenantContext.get(), pageable)
@@ -81,12 +84,17 @@ public class UserService {
         invite.setInvitedBy(actor.getId());
         inviteRepo.save(invite);
 
+        String baseUrl = frontendBaseUrl.endsWith("/")
+                ? frontendBaseUrl.substring(0, frontendBaseUrl.length() - 1)
+                : frontendBaseUrl;
+        String inviteLink = "%s/accept-invite?token=%s".formatted(baseUrl, rawToken);
+
         emailOutboxService.enqueue(
                 tenantId,
                 normalizedEmail,
                 "You're invited to Boxaro",
-                "Hi %s,\n\nYou have been invited to join Boxaro as %s.\nOpen this link to activate your account:\n/accept-invite?token=%s\n\nInvite token: %s\nThis invite expires in 7 days."
-                        .formatted(invitedUser.getFullName(), req.role().name(), rawToken, rawToken));
+                "Hi %s,\n\nYou have been invited to join Boxaro as %s.\nOpen this link to activate your account:\n%s\n\nInvite token: %s\nThis invite expires in 7 days."
+                        .formatted(invitedUser.getFullName(), req.role().name(), inviteLink, rawToken));
 
         return new UserDtos.InviteResponse(
                 invite.getId(),

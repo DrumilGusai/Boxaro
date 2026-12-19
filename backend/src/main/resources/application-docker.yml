@@ -1,0 +1,4 @@
+spring:
+  mail:
+    host: ${SMTP_HOST:mailcatcher}
+    port: ${SMTP_PORT:1025}

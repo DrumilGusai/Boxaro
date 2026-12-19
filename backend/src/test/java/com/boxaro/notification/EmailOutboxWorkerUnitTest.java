@@ -9,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.mail.MailSendException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.List;
@@ -35,10 +36,12 @@ class EmailOutboxWorkerUnitTest {
         when(repo.findDueBatch(any(Instant.class), any(Pageable.class))).thenReturn(List.of(email));
 
         EmailOutboxWorker worker = new EmailOutboxWorker(repo, mailSender);
+        ReflectionTestUtils.setField(worker, "fromAddress", "alerts@company.gmail.com");
         worker.flush();
 
         ArgumentCaptor<SimpleMailMessage> msgCaptor = ArgumentCaptor.forClass(SimpleMailMessage.class);
         verify(mailSender).send(msgCaptor.capture());
+        assertThat(msgCaptor.getValue().getFrom()).isEqualTo("alerts@company.gmail.com");
         assertThat(msgCaptor.getValue().getTo()).containsExactly("buyer@boxaro.test");
         assertThat(msgCaptor.getValue().getSubject()).isEqualTo("Low stock");
         assertThat(email.getStatus()).isEqualTo(OutboxStatus.SENT);
